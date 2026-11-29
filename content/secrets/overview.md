@@ -158,6 +158,12 @@ error: Windsor does not load the unencrypted secrets file /path/to/project/conte
 hint: Encrypt the file with sops and save it as secrets.enc.yaml.
 ```
 
+The shell hook reports either kind of failure at your prompt:
+
+```text
+windsor: environment loaded with errors in API_KEY. Run 'windsor env --verbose' for details.
+```
+
 Run `windsor env --verbose` to show the failing expression for each error marker.
 
 ## Choosing a provider
