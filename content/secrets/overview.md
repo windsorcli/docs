@@ -135,7 +135,7 @@ hint: Move the value to the secrets: key of the flux system. Windsor writes a pl
 
 Windsor does not check a `secret()` call in a substitution, or a substitution in the context's own `blueprint.yaml`. Use a [Kubernetes Secret](#kubernetes-secrets) for those values instead.
 
-Windsor guards secrets in other places too. It never writes a resolved value to [`terraform.tfvars`](#where-the-value-goes), it [masks](#masking) resolved values in its output, and it refuses a plaintext [`secrets.yaml`](sops.md#file-names). Git ignores `.env` and `secrets.yaml` through `contexts/<context>/.gitignore`, and Windsor warns when other users can read a `.env` file.
+Windsor guards secrets in other places too. It never writes a resolved value to [`terraform.tfvars`](#where-the-value-goes), it [masks](#masking) resolved values in its output, and it refuses a plaintext [`secrets.yaml`](sops.md#file-names). Git ignores `.env` through `contexts/<context>/.gitignore`, and Windsor warns when other users can read a `.env` file.
 
 ## Troubleshooting
 
@@ -234,7 +234,7 @@ To keep from re-fetching secrets from the backend, values you wish to inject as 
 export NO_CACHE=1
 ```
 
-Every prompt fetches again until you run `unset NO_CACHE`. `windsor exec` and `windsor env` without `--hook` never use the cache, so they always see the new value.
+Every prompt fetches again until you run `unset NO_CACHE`. The cache also applies to commands you run from that shell: `windsor plan`, `windsor apply`, and `windsor exec` reuse the values the hook exported. Prefix one command with `NO_CACHE=1` to fetch new values for that run only. `windsor env` without `--hook` never uses the cache.
 
 ### Masking
 

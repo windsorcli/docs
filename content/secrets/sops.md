@@ -3,23 +3,11 @@ title: SOPS
 description: Keep a context's secrets in a SOPS-encrypted file that you commit, and reference its keys from values.yaml, blueprint inputs, and .env files.
 ---
 
-<!--
-- SOPS encrypts values in a YAML file, keys stay readable (live, Commands: The encrypted file)
-- so the file can live in git and go through review (follows from the above)
-- Windsor decrypts a context's SOPS files when a command needs a value (live, claim 13)
-- serves keys to `secret("sops", ...)` (live, overview claim 2)
-- assumes a SOPS key exists: age, PGP, or cloud KMS; link `https://getsops.io/docs/` (no claim; scope)
--->
+[SOPS](https://getsops.io) allows for storing encrypted secrets directly in a git repository. This approach is easy to operate, and removes the need for a third party for secrets sharing in your projects.
 
 ## Enable the provider
 
-<!--
-- `secrets.sops.enabled: true` in the context's `values.yaml` (live, claim 1)
-- default `false` (source, Defaults)
-- off: every `sops` reference fails with `No secrets provider handles the vault "sops".` (live, claim 1)
-- on: `sops` 3.10.0 or later required on `PATH` for `init`, `plan`, `apply`, `install`, `destroy`, `down` (source, claim 2)
-- missing: `SOPS >= 3.10.0 is required but was not found on PATH.`, hint `Install SOPS from https://github.com/getsops/sops/releases.` (source, claim 2)
--->
+To use SOPS, you must [install](https://github.com/getsops/sops/releases) the `sops` CLI, version 3.10.0 or later. Only a single SOPS vault is allowed for a given context, and it can be enabled in the `values.yaml` file:
 
 ```yaml
 # contexts/local/values.yaml
@@ -30,15 +18,7 @@ secrets:
 
 ## Create the file
 
-<!--
-- SOPS picks the key from `.sops.yaml` at the project root (live, Commands: `.sops.yaml` used by the run)
-- a creation rule matching `contexts/.*/secrets(\.enc)?\.ya?ml$` covers every context (live)
-- `sops contexts/<context>/secrets.enc.yaml` opens the editor, writes the encrypted file on save (source, claim 12; SOPS behavior, the run used `sops -e -i`)
-- decrypted content is ordinary YAML (live, claim 10)
-- nested keys flatten to dot-paths: `database: {password: x}` defines `database.password` (live, claim 10)
-- on disk: keys readable, each value `ENC[AES256_GCM,...]`, plus a `sops:` metadata block (live)
-- every value is read as a string; numbers and booleans print in Go `%v` form (source, Limits)
--->
+Follow the [SOPS documentation](https://getsops.io/docs/) to establish your encryption option and configure your `.sops.yaml` file. This rule encrypts every context's secrets files for one age recipient:
 
 ```yaml
 # .sops.yaml
@@ -47,14 +27,20 @@ creation_rules:
     age: age1ufz7ckwlg4qkcmqp59c2cclkajhv0tgawm6sqcw39vr2g0mdffws6j9frc
 ```
 
+You can then use SOPS to open a text editor for editing the context's secrets file:
+
 ```bash
 sops contexts/local/secrets.enc.yaml
 ```
+
+Your secret values can be placed in a YAML format organized by keys:
 
 ```yaml
 database:
   password: example-password
 ```
+
+The encrypted SOPS file that results does not store plain text secrets:
 
 ```yaml
 database:
@@ -65,12 +51,7 @@ sops:
 
 ## Reference a key
 
-<!--
-- vault `sops`, item the dot-path: `${secret("sops", "database.password")}` (live, overview claim 2)
-- same reference works in inputs, `.env`, Kubernetes Secrets: link `overview.md#where-to-use-a-secret`
-- a third argument is joined with a dot (live, claim 15; optional)
-- a key no file defines: marker `The SOPS secrets files have no value at <path>.` (live, claim 11)
--->
+Use the `secret()` helper in your `values.yaml` to reference SOPS secrets using the two-argument format:
 
 ```yaml
 # contexts/local/values.yaml
@@ -78,54 +59,63 @@ environment:
   DB_PASSWORD: ${secret("sops", "database.password")}
 ```
 
+If the secret is not stored at the corresponding location in the context's secrets files, you will receive an error:
+
 ```text
 The SOPS secrets files have no value at database.api_key.
 ```
 
 ## Change a value
 
-<!--
-- run the same `sops` command, edit (SOPS behavior)
-- Windsor decrypts the files again at the start of each command (live, claim 13)
-- `plan`, `apply`, `exec` see the change at once (live, claim 13)
-- an open shell keeps the old value until a new shell or `NO_CACHE=1`; link `overview.md#caching` (live, overview claim 20)
--->
+You can run the `sops` command to modify encrypted files:
+
+```bash
+sops contexts/local/secrets.enc.yaml
+```
+
+When you modify a value, you must re-run `windsor apply`. If you are relying on the Windsor hook functionality, you should add `NO_CACHE=1` to the command in order to bust the cache and re-inject the new secret, as described in [Caching](overview.md#caching):
+
+```bash
+NO_CACHE=1 windsor apply
+```
 
 ## File names
 
-<!--
-- four names in `contexts/<context>/`, in merge order: `secrets.yaml`, `secrets.yml`, `secrets.enc.yaml`, `secrets.enc.yml` (live, claim 3)
-- a key in two files: the later file wins (live, claim 4)
-- keys only one file defines all resolve (live, claim 4: `ONLY_YAML`)
-- one set of files per context; no setting for another path (source, Limits)
-- `contexts/<context>/.gitignore` ignores `secrets.yaml` and `secrets.yml`, not the `.enc` names (live, claim 9)
-- commit `secrets.enc.yaml`; `secrets.yaml` for values that stay local (follows from claim 9)
-- encryption is decided by trying to decrypt, not by the name (live, claim 5)
-- so `secrets.yaml` must be encrypted too; a plaintext one is refused and stops the command (live, claims 6–7)
-- the hook prints nothing for it; `env --decrypt` and `plan` print and exit 1 (live, claim 7)
-- `sops -e -i contexts/<context>/secrets.yaml` encrypts in place (live, claim 14)
-- renaming a plaintext file to `secrets.enc.yaml` does not encrypt it; git then tracks the plain text (follows from claims 5, 9)
--->
+Windsor supports a specific set of files for use with the SOPS provider:
+
+1. `secrets.yaml`
+2. `secrets.yml`
+3. `secrets.enc.yaml`
+4. `secrets.enc.yml`
+
+Windsor loads the files in this order from `contexts/<context>/`. When two files define the same key, values are overridden from later files. These files are not included by default in the `.gitignore`, so will be checked in to source control.
+
+Windsor decides whether a file is encrypted by trying to decrypt it, so `secrets.yaml` must be encrypted. A plaintext file throws an error:
 
 ```text
 error: Windsor does not load the unencrypted secrets file /path/to/project/contexts/local/secrets.yaml.
 hint: Encrypt the file with sops and save it as secrets.enc.yaml.
 ```
 
+To encrypt a plaintext file in place, run:
+
 ```bash
 sops -e -i contexts/local/secrets.yaml
 ```
 
+Renaming a plaintext file to `secrets.enc.yaml` does not encrypt it. Always check to ensure sensitive files have been encrypted before pushing code.
+
 ## Troubleshooting
 
-<!--
-- an `.enc` file the keys cannot decrypt stops the command with `error:` and `hint:` (live, claim 8)
-- the hint's `sops --decrypt <path>` shows the full SOPS error (live, claim 8)
-- common cause: a file encrypted for a teammate's key (live: the run encrypted for a second age key)
-- fix: add the recipient to `.sops.yaml`, then someone who can decrypt runs `sops updatekeys` (SOPS behavior; not run)
-- the error table under Defaults, limits, and errors lists every message
-- link for the file layout: `https://www.windsorcli.dev/reference/cli/contexts#secrets-files`
--->
+| Message starts with | Cause |
+|---|---|
+| `No secrets provider handles the vault "sops".` | `secrets.sops.enabled` is not `true` in the context's `values.yaml`. |
+| `SOPS >= 3.10.0 is required but was not found on PATH.` | Install `sops` 3.10.0 or later. |
+| `Windsor does not load the unencrypted secrets file` | `secrets.yaml` or `secrets.yml` is plain text. Encrypt it with `sops -e -i`. |
+| `Windsor cannot decrypt the secrets file` | Your key cannot decrypt an `.enc` file. Run the `sops --decrypt` command from the hint to see the key SOPS looked for. |
+| `The SOPS secrets files have no value at` | No file defines that dot-path. |
+
+A file encrypted only for keys that you do not have fails with:
 
 ```text
 error: Windsor cannot decrypt the secrets file /path/to/project/contexts/local/secrets.enc.yml: sops decryption failed: Failed to get the data key required to decrypt the SOPS file.
@@ -134,7 +124,5 @@ hint: Make sure that your sops key can decrypt the file. Run 'sops --decrypt /pa
 
 ## See also
 
-<!--
-- `overview.md`: reference syntax, where references go, caching, masking
-- `1password.md`: the other provider
--->
+- [Secrets overview](overview.md): reference syntax, where references go, caching, masking
+- [1Password](1password.md): the other provider

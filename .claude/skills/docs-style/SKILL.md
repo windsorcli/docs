@@ -335,6 +335,58 @@ and unearned, the opposite of the specific, calm voice above.
 [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 is a good running catalog of the tells.
 
+### What the docs owner writes from an outline
+
+The docs owner wrote the three Secrets pages from a dossier outline,
+with no draft. These are the moves the owner made. A verify pass keeps them
+and changes only facts, links, spelling, and lint.
+
+- **"You can" for a capability.** "You can reference secrets from most
+  Windsor managed files." "You can map secrets from a provider directly
+  to a Kubernetes secret on a flux system."
+- **A colon lead-in right before each block.** "The form of the
+  secrets reference is as follows:" "include the following:"
+- **The result after the example, tied to a command.** "When a
+  `windsor apply` command applies Terraform's `example/my-app`
+  component, it passes `TF_VAR_api_token=<unencrypted value>` to the Terraform process."
+- **Advice stated outright, in a callout.** "Injecting secrets as
+  environment variables is not recommended. Where possible, use more
+  direct methods such as Terraform inputs or Kubernetes secrets."
+- **A principle before the mechanism.** "Windsor decrypts sensitive
+  values conservatively and only in moments when they are needed"
+  opens the section on when Windsor decrypts.
+- **Troubleshooting as conditions.** "If secrets fail to render
+  properly, this is indicated at runtime." "If you fail to encrypt a
+  file, you will also receive an error."
+- **Choosing as decision rules.** "If you would like a quick and cheap
+  way to securely store secrets in git, look into SOPS. If you are
+  already a 1Password user, it's the one to use."
+- **The reader and a prerequisite in the lead.** "Teams who use
+  1Password may rely on it as their central secrets store." "Before
+  reading the following you should familiarize yourself with the
+  basics of secrets management."
+- **A fork framed as the project's life.** "Windsor projects may be
+  built initially from a local workstation. As a project matures, and
+  you begin managing production infrastructure, these contexts tend to
+  be managed from a CI/CD environment."
+- **A limit as what you cannot do, against where you can.** "you will
+  not be able to pull secrets from multiple 1Password accounts as you
+  can in a context you deploy from a local workstation."
+- **Cost, then the fix.** "Retrieving a secret from a remote provider
+  is an expensive operation." Then the cache, then how to break it.
+- **The case for the tool in the lead.** "SOPS allows for storing
+  encrypted secrets directly in a git repository. This approach is
+  easy to operate, and removes the need for a third party."
+- **The tool's own docs for its setup.** "Follow the SOPS
+  documentation to establish your encryption option." The page covers
+  only the Windsor side.
+- **A table where a list would repeat itself.** The owner asked for a
+  table of file names and of error messages, not prose.
+- **Fewer facts than the outline.** The owner left out about a third of
+  the outline: the PowerShell search, `--verbose`, cache coverage, the
+  masking length floor. Outline facts are a menu. A verify pass does
+  not add them back.
+
 ## Techniques worth stealing
 
 The anti-voice list says what to cut. These are the moves the best
