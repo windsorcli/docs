@@ -138,7 +138,7 @@ jobs:
             targeted look at the diff (not the full files) to ground
             the summary in real changes.
           claude_args: |
-            --model claude-sonnet-4-6
+            --model claude-sonnet-5-5
             --max-turns 15
             --allowedTools Read,Grep,Glob,Bash(git:*),Bash(gh pr view:*),Bash(gh pr edit:*),Bash(gh pr diff:*),Bash(gh api:*),Bash(jq:*),Bash(cat:*),Bash(tee:*),Bash(mktemp:*),Bash(head:*),Bash(python3:*),Write
             --disallowedTools WebSearch,WebFetch
