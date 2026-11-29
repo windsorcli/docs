@@ -122,6 +122,12 @@ error: Windsor cannot decrypt the secrets file /path/to/project/contexts/local/s
 hint: Make sure that your sops key can decrypt the file. Run 'sops --decrypt /path/to/project/contexts/local/secrets.enc.yml' to see the full error.
 ```
 
+To give a teammate access, add their key to `.sops.yaml`. Then someone whose key can already decrypt the file re-encrypts it for the new key list:
+
+```bash
+sops updatekeys contexts/local/secrets.enc.yml
+```
+
 ## See also
 
 - [Secrets overview](overview.md): reference syntax, where references go, caching, masking

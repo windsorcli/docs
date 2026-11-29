@@ -158,6 +158,8 @@ error: Windsor does not load the unencrypted secrets file /path/to/project/conte
 hint: Encrypt the file with sops and save it as secrets.enc.yaml.
 ```
 
+Run `windsor env --verbose` to show the failing expression for each error marker.
+
 ## Choosing a provider
 
 If you would like a quick and cheap way to securely store secrets in git, look into [SOPS](sops.md). If you are already a [1Password](1password.md) user, it's the one to use and tends to be operationally simpler than SOPS. Otherwise, you may inject sensitive values as environment variables on your own.
@@ -177,7 +179,7 @@ flowchart LR
     OP[("1Password<br/>op CLI or SDK")]
   end
   subgraph Dest["Receives the value"]
-    TF["Terraform process<br/>TF_VAR_name and env"]
+    TF["Terraform process<br/>its own TF_VAR_name and env"]
     Env["Shell<br/>environment and .env variables"]
     K8s["Kubernetes Secret<br/>flux system secrets"]
   end
@@ -200,7 +202,7 @@ flowchart LR
 
 Windsor decrypts sensitive values conservatively and only in moments when they are needed. Part of the responsibility of helping limit scope lies with the blueprint author, ensuring sensitive inputs are marked `sensitive` and map directly to the components that need them.
 
-The main Windsor lifecycle commands, including `plan`, `apply`, `up`, `destroy`, `bootstrap`, and `install`, decrypt every reference in the context when they start: component inputs, `terraform/.env`, `environment:`, and `contexts/<context>/.env`. The Terraform process receives all of them. `up` and `bootstrap` also resolve each Kubernetes Secret's references before the first Terraform apply, so a missing item stops the run before anything changes.
+The main Windsor lifecycle commands, including `plan`, `apply`, `up`, `destroy`, `bootstrap`, and `install`, resolve a component's inputs when they reach that component, and pass them only to that component's Terraform process as `TF_VAR_<input>`. Every Terraform process also receives `terraform/.env`, for provider credentials. Values in `environment:` and `contexts/<context>/.env` apply everywhere: your shell, `windsor exec`, every Terraform process, and every other tool Windsor runs. `up` and `bootstrap` also resolve each Kubernetes Secret's references before the first Terraform apply, so a missing item stops the run before anything changes.
 
 `windsor exec` decrypts the references in `environment:` and `.env`, and passes the values to the command it runs. `windsor env` prints `********` for each reference unless you add `--decrypt`. The [shell hook](../contexts/environment-injection.md#set-up-the-shell-hook) runs `windsor env --decrypt --hook`, which injects the values into your shell's session.
 

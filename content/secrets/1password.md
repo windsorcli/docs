@@ -69,7 +69,7 @@ Timed out after 30s waiting for 1Password (my.1password.com) to resolve secret "
 
 ### In CI
 
-In CI, set `OP_SERVICE_ACCOUNT_TOKEN` to a [service account](https://www.1password.dev/service-accounts) token. When the variable is set, Windsor commands use the 1Password SDK, and authenticate and retrieve secrets directly with the token. The `url` key in the vault configuration is ignored in this case, as the url is determined implicitly by the token. 1Password's [CI/CD integrations](https://www.1password.dev/ci-cd) cover setting the token in GitHub Actions and other CI systems.
+In CI, set `OP_SERVICE_ACCOUNT_TOKEN` to a [service account](https://www.1password.dev/service-accounts) token. The service account should have read access to the vaults you wish to use. When the variable is set, Windsor commands use the 1Password SDK, and authenticate and retrieve secrets directly with the token. The `url` key in the vault configuration is ignored in this case, as the url is determined implicitly by the token. 1Password's [CI/CD integrations](https://www.1password.dev/ci-cd) cover setting the token in GitHub Actions and other CI systems.
 
 When using a service account token, you will not be able to pull secrets from multiple 1Password accounts as you can in a context you deploy from a local workstation.
 
