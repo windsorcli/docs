@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Push the current branch and open its pull request with a Conventional-Commits title and an empty body. Does NOT author a PR description; the claude-pr-summary workflow writes the summary into the body when the PR opens. Use when the user asks to "open the PR", "push and PR", or after docs-review passes and the branch is ready.
+description: Push the current branch and open its pull request with a Conventional-Commits title and an empty body. Commits and pushes without asking. Does NOT author a PR description; the claude-pr-summary workflow writes the summary into the body when the PR opens. Use when the user asks to "open the PR", "push and PR", or after docs-review passes and the branch is ready.
 disable-model-invocation: true
 ---
 
@@ -15,11 +15,11 @@ exists.
 ## Apply when
 
 - The user says "open the PR", "push the branch and PR", "make a PR",
-  or similar after work is committed.
-- `task lint` has passed locally and the branch has commits ahead of
+  or similar.
+- `task lint` has passed locally and the branch has work ahead of
   `main`.
-- Skip if `git status -s` shows uncommitted changes that belong in the
-  PR. Ask the user to commit or stash first.
+- If `git status -s` shows uncommitted changes that belong in the PR,
+  commit them without asking.
 
 ## Inputs to gather
 
@@ -58,8 +58,11 @@ a human may have added prose that must not be overwritten.
 
 ## Commands
 
-Push first, then create the PR. Pass `--body ""` explicitly so `gh`
-does not open an interactive editor.
+Push first, then create the PR, both without asking. Pass `--body ""`
+explicitly so `gh` does not open an interactive editor. When the work is
+done, `gh pr ready` takes an existing draft out of draft. A draft PR
+that waits for the user to write its content stays a draft: skip that
+command.
 
 ```bash
 git push -u origin "$(git rev-parse --abbrev-ref HEAD)"
@@ -70,6 +73,7 @@ if [ -z "$PR_NUM" ]; then
   PR_NUM=$(gh pr view --json number --jq .number)
 else
   echo "PR #$PR_NUM already exists; leaving its body to CI."
+  gh pr ready "$PR_NUM"
 fi
 gh pr view --json url --jq .url
 ```
@@ -93,6 +97,7 @@ After the PR exists, run `gh pr checks "$PR_NUM"` once.
 ## What NOT to do
 
 - Don't author a PR body or edit an existing one.
+- Don't merge the PR.
 - Don't push to `main`.
 - Don't run `git push --force` unless the user asked for it.
 
