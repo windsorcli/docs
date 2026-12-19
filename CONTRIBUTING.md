@@ -10,7 +10,7 @@ structure, and terminology.
 
 ## Local checks
 
-The Docs Quality workflow runs these on every PR. Run them locally
+The CI workflow runs these on every PR. Run them locally
 first to skip the CI round-trip.
 
 ### One-shot install

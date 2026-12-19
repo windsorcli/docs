@@ -109,7 +109,7 @@ Required:
   on it.
 
 Both fields are required for every page and enforced by the
-frontmatter check in `docs-quality.yml`. Descriptions over 160
+frontmatter check in `ci.yaml`. Descriptions over 160
 characters fail the check — social cards and search results
 truncate at that point.
 

@@ -40,7 +40,7 @@ description: ... # non-empty, one sentence, under 160 chars
 ```
 
 CI rejects pages without `title:` via the frontmatter check in
-[docs-quality.yml](../../../.github/workflows/docs-quality.yml).
+[ci.yaml](../../../.github/workflows/ci.yaml).
 
 ### Pass 2 — Links
 
