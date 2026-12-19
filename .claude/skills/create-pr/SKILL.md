@@ -1,13 +1,13 @@
 ---
 name: create-pr
-description: Push the current branch and open its pull request with a Conventional-Commits title and an empty body. Commits and pushes without asking. Does NOT author a PR description; the claude-pr-summary workflow writes the summary into the body when the PR opens. Use when the user asks to "open the PR", "push and PR", or after docs-review passes and the branch is ready.
+description: Push the current branch and open its pull request with a Conventional-Commits title and an empty body. Commits and pushes without asking. Does NOT author a PR description; the claude-code-review workflow writes the summary into the body when the PR leaves draft. Use when the user asks to "open the PR", "push and PR", or after docs-review passes and the branch is ready.
 disable-model-invocation: true
 ---
 
 # Create or Update PR
 
 Open a pull request for the current branch with a Conventional-Commits
-title and an empty body. The `claude-pr-summary` workflow writes the
+title and an empty body. The `claude-code-review` workflow writes the
 summary into the PR body, so this skill never authors a description. It
 creates the PR with `--body ""` and never edits a body that already
 exists.
@@ -47,10 +47,10 @@ or `+`; if the change is two things, it is probably two PRs.
 
 ## Body
 
-Do not write a PR body. The `claude-pr-summary` workflow appends a
-`> [!NOTE]` block, delimited by `<!-- claude-pr-summary -->` markers,
-when the PR opens or leaves draft. A comment containing `/summary`
-regenerates it. Anything written here duplicates or competes with that
+Do not write a PR body. The `claude-code-review` workflow appends a
+`> [!NOTE]` block, delimited by `<!-- claude-code-review:summary -->`
+markers, when the PR opens or leaves draft. A comment containing
+`/review` regenerates it. Anything written here duplicates or competes with that
 block.
 
 If a PR already exists, leave its body alone. CI owns the summary, and

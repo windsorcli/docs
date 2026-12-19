@@ -1,18 +1,8 @@
-name: Docs Quality
+name: CI
 
 on:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
-    paths:
-      - '**.md'
-      - '.markdownlint.jsonc'
-      - '.vale.ini'
-      - 'styles/**'
-      - 'cspell.json'
-      - 'Windsor.dic'
-      - 'lychee.toml'
-      - '.lycheeignore'
-      - '.github/workflows/docs-quality.yml'
 
 permissions:
   contents: read

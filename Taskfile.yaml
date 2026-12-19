@@ -1,6 +1,6 @@
 version: "3"
 
-# Local docs-quality runner. Mirrors what .github/workflows/docs-quality.yml
+# Local docs-quality runner. Mirrors what .github/workflows/ci.yaml
 # runs in CI so contributors can catch issues before pushing.
 #
 #   task install   – install all linters (brew + npm globals)
@@ -10,7 +10,7 @@ version: "3"
 #   task fmt       – auto-fix what can be auto-fixed (markdownlint)
 #
 # Pinned versions match what CI installs. Bumping them is a single-PR
-# change here + the matching pin in .github/workflows/docs-quality.yml.
+# change here + the matching pin in .github/workflows/ci.yaml.
 
 vars:
   MARKDOWNLINT_VERSION: 0.14.0
