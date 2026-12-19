@@ -17,7 +17,7 @@ first to skip the CI round-trip.
 
 ```bash
 # Linters
-npm install -g markdownlint-cli2@0.14.0 cspell@8.14.4 alex@11.0.1
+npm ci --ignore-scripts
 
 # Vale (macOS)
 brew install vale lychee
@@ -38,11 +38,11 @@ vale sync
 ### Run a check
 
 ```bash
-markdownlint-cli2 "**/*.md" "#node_modules"
+npx --no-install markdownlint-cli2 "**/*.md" "#node_modules"
 vale .
-cspell --no-progress "**/*.md"
+npx --no-install cspell --no-progress "**/*.md"
 lychee --config lychee.toml --no-progress '**/*.md'
-alex --quiet '**/*.md'
+npx --no-install alex --quiet '**/*.md'
 ```
 
 ### Frontmatter check

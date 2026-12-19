@@ -19,11 +19,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install markdownlint-cli2
-        run: npm install -g markdownlint-cli2@0.14.0
+      - name: Install linters
+        run: npm ci --ignore-scripts
 
       - name: Run markdownlint
-        run: markdownlint-cli2 "**/*.md" "#node_modules"
+        run: npx --no-install markdownlint-cli2 "**/*.md" "#node_modules"
 
   vale:
     name: Vale (prose)
@@ -51,11 +51,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install cspell
-        run: npm install -g cspell@8.14.4
+      - name: Install linters
+        run: npm ci --ignore-scripts
 
       - name: Run cspell
-        run: cspell --no-progress "**/*.md"
+        run: npx --no-install cspell --no-progress "**/*.md"
 
   lychee:
     name: lychee (link check)
@@ -87,11 +87,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install alex
-        run: npm install -g alex@11.0.1
+      - name: Install linters
+        run: npm ci --ignore-scripts
 
       - name: Run alex
-        run: alex --quiet '**/*.md'
+        run: npx --no-install alex --quiet '**/*.md'
 
   frontmatter:
     name: frontmatter (title + description required)
