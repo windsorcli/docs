@@ -80,7 +80,7 @@ tasks:
   lint:alex:
     desc: "alex — inclusive language"
     cmds:
-      - npx --no-install alex --quiet '**/*.md'
+      - git ls-files -z '*.md' | xargs -0 npx --no-install alex --quiet
 
   lint:frontmatter:
     desc: "Every page has title + description (≤160 chars)"

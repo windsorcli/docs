@@ -91,7 +91,7 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Run alex
-        run: npx --no-install alex --quiet '**/*.md'
+        run: git ls-files -z '*.md' | xargs -0 npx --no-install alex --quiet
 
   frontmatter:
     name: frontmatter (title + description required)

@@ -42,7 +42,7 @@ npx --no-install markdownlint-cli2 "**/*.md" "#node_modules"
 vale .
 npx --no-install cspell --no-progress "**/*.md"
 lychee --config lychee.toml --no-progress '**/*.md'
-npx --no-install alex --quiet '**/*.md'
+git ls-files -z '*.md' | xargs -0 npx --no-install alex --quiet
 ```
 
 ### Frontmatter check
