@@ -1,0 +1,10 @@
+{
+  "name": "windsorcli-docs-lint",
+  "private": true,
+  "description": "Pinned prose linters that CI runs against the docs.",
+  "devDependencies": {
+    "alex": "11.0.1",
+    "cspell": "8.14.4",
+    "markdownlint-cli2": "0.14.0"
+  }
+}

@@ -3,19 +3,14 @@ version: "3"
 # Local docs-quality runner. Mirrors what .github/workflows/ci.yaml
 # runs in CI so contributors can catch issues before pushing.
 #
-#   task install   – install all linters (brew + npm globals)
+#   task install   – install all linters (brew + npm ci)
 #   task sync      – `vale sync` to download Microsoft style pack
 #   task lint      – run every linter in sequence (fails fast)
 #   task lint:<x>  – run a single linter
 #   task fmt       – auto-fix what can be auto-fixed (markdownlint)
 #
-# Pinned versions match what CI installs. Bumping them is a single-PR
-# change here + the matching pin in .github/workflows/ci.yaml.
-
-vars:
-  MARKDOWNLINT_VERSION: 0.14.0
-  CSPELL_VERSION: 8.14.4
-  ALEX_VERSION: 11.0.1
+# The Node linters are pinned in package.json and package-lock.json,
+# which CI also installs with `npm ci`.
 
 tasks:
 
@@ -42,11 +37,9 @@ tasks:
       - brew list lychee &>/dev/null
 
   install:npm:
-    desc: "Install Node-based linters as global npm packages"
+    desc: "Install the Node-based linters pinned in package-lock.json"
     cmds:
-      - npm install -g markdownlint-cli2@{{.MARKDOWNLINT_VERSION}}
-      - npm install -g cspell@{{.CSPELL_VERSION}}
-      - npm install -g alex@{{.ALEX_VERSION}}
+      - npm ci --ignore-scripts
 
   sync:
     desc: "Download Vale style packs (Microsoft) into styles/"
@@ -67,7 +60,7 @@ tasks:
   lint:markdown:
     desc: "markdownlint — structural + formatting rules"
     cmds:
-      - markdownlint-cli2 "**/*.md" "#node_modules"
+      - npx --no-install markdownlint-cli2 "**/*.md" "#node_modules"
 
   lint:vale:
     desc: "Vale — prose, voice, terminology"
@@ -77,7 +70,7 @@ tasks:
   lint:spell:
     desc: "cspell — spelling against Windsor.dic"
     cmds:
-      - cspell --no-progress "**/*.md"
+      - npx --no-install cspell --no-progress "**/*.md"
 
   lint:links:
     desc: "lychee — link checker (skips site-relative paths per lychee.toml)"
@@ -87,7 +80,7 @@ tasks:
   lint:alex:
     desc: "alex — inclusive language"
     cmds:
-      - alex --quiet '**/*.md'
+      - git ls-files -z '*.md' | xargs -0 npx --no-install alex --quiet
 
   lint:frontmatter:
     desc: "Every page has title + description (≤160 chars)"
@@ -102,7 +95,7 @@ tasks:
   fmt:
     desc: "Auto-fix markdownlint issues in place"
     cmds:
-      - markdownlint-cli2 --fix "**/*.md" "#node_modules"
+      - npx --no-install markdownlint-cli2 --fix "**/*.md" "#node_modules"
 
   sweep:
     desc: "Tear down any active windsor lifecycle and remove its artifacts"
