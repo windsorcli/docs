@@ -5,6 +5,14 @@
   "devDependencies": {
     "alex": "11.0.1",
     "cspell": "8.14.4",
-    "markdownlint-cli2": "0.14.0"
+    "markdownlint-cli2": "0.25.0"
+  },
+  "overrides": {
+    "@npmcli/map-workspaces": {
+      "glob": "14.0.6",
+      "minimatch": "11.0.19"
+    },
+    "minimatch": "11.0.19",
+    "katex": "0.18.2"
   }
 }
