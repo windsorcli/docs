@@ -5,6 +5,9 @@ and platform overviews. Reference docs (every flag, every field) live
 in [`windsorcli/cli`](https://github.com/windsorcli/cli) and
 [`windsorcli/core`](https://github.com/windsorcli/core).
 
+The [windsorcli contribution policy](https://github.com/windsorcli/.github/blob/main/CONTRIBUTING.md)
+also applies to this repo, including its rules for AI-assisted PRs.
+
 Read [STYLE.md](STYLE.md) before writing. It covers voice, page
 structure, and terminology.
 
