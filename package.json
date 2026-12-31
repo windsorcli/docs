@@ -4,7 +4,7 @@
   "description": "Pinned prose linters that CI runs against the docs.",
   "devDependencies": {
     "alex": "11.0.1",
-    "cspell": "8.14.4",
+    "cspell": "8.19.4",
     "markdownlint-cli2": "0.25.0"
   },
   "overrides": {
