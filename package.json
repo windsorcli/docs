@@ -9,7 +9,7 @@
   },
   "overrides": {
     "@npmcli/map-workspaces": {
-      "glob": "14.0.9",
+      "glob": "15.0.14",
       "minimatch": "11.0.31"
     },
     "minimatch": "11.0.31",
