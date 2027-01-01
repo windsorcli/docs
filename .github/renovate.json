@@ -4,6 +4,14 @@
     "github>windsorcli/.github//renovate/default#v2.2.0",
     "docker:pinDigests"
   ],
+  "labels": [
+    "chore"
+  ],
+  "vulnerabilityAlerts": {
+    "labels": [
+      "chore"
+    ]
+  },
   "packageRules": [
     {
       "description": "Automerge minor, patch, and digest updates when CI passes. The preset holds each major.",

@@ -21,9 +21,10 @@ Report as a nit:
 
 - Text that depends on a page or section the reader may not have seen.
 - A term that a page uses before it defines it or links to its definition.
+- A promise of a feature that does not exist yet, such as "will support".
 
-Do not report what CI checks: frontmatter, spelling, Markdown lint, Vale style
-rules, or future-work headings.
+Do not report what CI checks: frontmatter, spelling, Markdown lint, Vale errors
+and warnings, or future-work headings.
 
 The shared workflow that `claude-code-review.yaml` calls sets the job conditions,
 permissions, concurrency, and credential scan. Do not report one as missing from
