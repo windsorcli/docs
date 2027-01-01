@@ -24,3 +24,7 @@ Report as a nit:
 
 Do not report what CI checks: frontmatter, spelling, Markdown lint, Vale style
 rules, or future-work headings.
+
+The shared workflow that `claude-code-review.yaml` calls sets the job conditions,
+permissions, concurrency, and credential scan. Do not report one as missing from
+the caller.
