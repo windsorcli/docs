@@ -1,29 +1,21 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    ":dependencyDashboard",
+    "github>windsorcli/.github//renovate/default#v2.2.0",
     "docker:pinDigests"
   ],
   "packageRules": [
     {
-      "description": "Pin GitHub Actions to specific commit SHAs",
-      "matchManagers": ["github-actions"],
-      "pinDigests": true,
+      "description": "Automerge minor, patch, and digest updates when CI passes. The preset holds each major.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pinDigest"
+      ],
       "automerge": true,
       "automergeType": "pr",
-      "automergeStrategy": "squash",
-      "matchPackageNames": ["/.*/"]
-    },
-    {
-      "matchUpdateTypes": ["major", "minor", "patch"],
-      "enabled": true,
-      "automerge": true,
-      "automergeType": "pr",
-      "automergeStrategy": "squash",
-      "labels": ["chore"]
+      "automergeStrategy": "squash"
     }
-  ],
-  "platformAutomerge": true,
-  "labels": ["chore"]
+  ]
 }
