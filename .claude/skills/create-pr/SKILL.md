@@ -49,9 +49,9 @@ or `+`; if the change is two things, it is probably two PRs.
 
 Do not write a PR body. The `claude-code-review` workflow appends a
 `> [!NOTE]` block, delimited by `<!-- claude-code-review:summary -->`
-markers, when the PR opens or leaves draft. A comment containing
-`/review` regenerates it. Anything written here duplicates or competes with that
-block.
+markers, when the PR opens or leaves draft. A comment that starts with
+`/review` regenerates it. Anything written here duplicates or competes
+with that block.
 
 If a PR already exists, leave its body alone. CI owns the summary, and
 a human may have added prose that must not be overwritten.
