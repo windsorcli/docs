@@ -10,9 +10,9 @@
   "overrides": {
     "@npmcli/map-workspaces": {
       "glob": "15.0.20",
-      "minimatch": "11.0.31"
+      "minimatch": "11.0.33"
     },
-    "minimatch": "11.0.31",
+    "minimatch": "11.0.33",
     "katex": "0.19.6",
     "unified-engine": "12.0.1"
   }
