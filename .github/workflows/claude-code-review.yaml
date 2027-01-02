@@ -19,7 +19,7 @@ permissions: {}
 
 jobs:
   review:
-    uses: windsorcli/.github/.github/workflows/claude-review.yaml@54233b8c9ef4e06dca6a99d38f80b38bc751dada # v2.4.0
+    uses: windsorcli/.github/.github/workflows/claude-review.yaml@90d6949208bed5499d1853004c9c1ea7f426bb0b # v2.6.1
     permissions:
       contents: write
       pull-requests: write
